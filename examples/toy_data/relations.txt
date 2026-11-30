@@ -1,0 +1,3 @@
+film.film.directed_by
+film.film.genre
+people.person.influenced

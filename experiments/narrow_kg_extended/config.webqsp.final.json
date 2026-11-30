@@ -1,0 +1,60 @@
+{
+  "experiment_name": "narrow_kg_final_webqsp_b24",
+  "seed": 20260905,
+  "data": {
+    "dataset": "webqsp",
+    "data_dir": "../../scripts/data/webqsp",
+    "train_samples": 0,
+    "dev_samples": 0,
+    "retrieval_test_samples": 0,
+    "max_hops": 3,
+    "max_gold_paths_per_answer": 32
+  },
+  "model": {
+    "text_dim": 64,
+    "hidden_dim": 64,
+    "num_layers": 2,
+    "dropout": 0.1
+  },
+  "training": {
+    "epochs": 4,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_accumulation": 8,
+    "negative_ratio": 4,
+    "max_negative_edges": 256,
+    "patience": 2,
+    "eta_path": 0.7,
+    "positive_floor": 0.0,
+    "coverage_aux_weight": 0.25,
+    "length_penalty": 0.45,
+    "semantic_weight": 1.0,
+    "direction_weight": 0.25
+  },
+  "retrieval": {
+    "beam_size": 12,
+    "per_node_candidates": 12,
+    "edge_budget": 24
+  },
+  "calibration": {
+    "alphas": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "semantic_anchor": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "coverage_weight": [0.0, 0.05, 0.1],
+    "redundancy_weight": [0.0, 0.1, 0.2],
+    "cost_weight": [0.0, 0.01, 0.02]
+  },
+  "robustness": {
+    "dev_distractor_level": 0.1,
+    "levels": [0.05, 0.1, 0.2],
+    "conditions": ["score_noise", "edge_dropout", "distractor_boost"]
+  },
+  "analysis": {
+    "budgets": [4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 64],
+    "bootstrap_rounds": 10000
+  },
+  "seeds": [20260905, 20260906, 20260907, 20260908, 20260909],
+  "checkpoint_pattern": "../narrow_kg_webqsp/outputs/paper_suite_webqsp/seed_{seed}/ablations/no_positive_floor/narrow_kg.pt",
+  "ggr_checkpoint_pattern": "../narrow_kg_webqsp/outputs/paper_suite_webqsp/seed_{seed}/ggr_controlled.pt",
+  "advanced_baselines": ["parog_adapter", "mobilekgqa_adapter", "toporag_adapter", "vog_adapter"],
+  "output_dir": "outputs/webqsp_b24"
+}

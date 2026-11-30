@@ -1,0 +1,33 @@
+# Local environments and credentials
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+build/
+dist/
+
+# Downloaded benchmark data and optional entity-name maps
+scripts/data/webqsp/*
+scripts/data/CWQ/*
+!scripts/data/webqsp/.gitkeep
+!scripts/data/CWQ/.gitkeep
+scripts/entities_names*.json
+
+# Training artifacts, generated reports and result records
+**/outputs/
+*.pt
+*.pth
+*.npy
+*.npz
+*.log
+*.zip
+.DS_Store
+Thumbs.db

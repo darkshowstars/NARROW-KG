@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "narrow-kg"
+version = "0.1.0"
+description = "Necessity-aware evidence selection for knowledge graph question answering"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "numpy==2.0.1",
+    "torch==2.7.1",
+    "scipy==1.17.1",
+    "matplotlib==3.11.1",
+    "openai==3.8.0",
+]
+
+[project.urls]
+Repository = "https://github.com/darkshowstars/NARROW-KG"
+
+[tool.setuptools.packages.find]
+where = ["experiments/narrow_kg_webqsp"]
+include = ["narrow_webqsp*"]

@@ -1,0 +1,87 @@
+{
+  "experiment_name": "narrow_kg_synthetic_smoke",
+  "seed": 1729,
+  "data": {
+    "dataset": "webqsp",
+    "data_dir": "../../examples/toy_data",
+    "train_samples": 0,
+    "dev_samples": 0,
+    "retrieval_test_samples": 0,
+    "max_hops": 3,
+    "max_gold_paths_per_answer": 8
+  },
+  "model": {
+    "text_dim": 16,
+    "hidden_dim": 16,
+    "num_layers": 2,
+    "dropout": 0.0
+  },
+  "training": {
+    "epochs": 1,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_accumulation": 1,
+    "negative_ratio": 4,
+    "max_negative_edges": 16,
+    "patience": 1,
+    "eta_path": 0.7,
+    "positive_floor": 0.0,
+    "coverage_aux_weight": 0.25,
+    "length_penalty": 0.45,
+    "semantic_weight": 1.0,
+    "direction_weight": 0.25
+  },
+  "retrieval": {
+    "beam_size": 4,
+    "per_node_candidates": 4,
+    "edge_budget": 4
+  },
+  "calibration": {
+    "alphas": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "semantic_anchor": [
+      0.0,
+      0.5
+    ],
+    "coverage_weight": [
+      0.0,
+      0.1
+    ],
+    "redundancy_weight": [
+      0.0
+    ],
+    "cost_weight": [
+      0.0
+    ]
+  },
+  "robustness": {
+    "dev_distractor_level": 0.1,
+    "levels": [
+      0.1,
+      0.2
+    ],
+    "conditions": [
+      "score_noise",
+      "edge_dropout",
+      "distractor_boost"
+    ]
+  },
+  "seeds": [
+    1729
+  ],
+  "advanced_baselines": [
+    "parog_adapter",
+    "mobilekgqa_adapter",
+    "toporag_adapter",
+    "vog_adapter"
+  ],
+  "output_dir": "outputs/toy_smoke",
+  "evaluation": {
+    "run_alpha_sensitivity": false,
+    "run_robustness": true,
+    "run_advanced_baselines": true
+  }
+}
